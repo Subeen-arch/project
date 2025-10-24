@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - SportGhar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">SportGhar</div>
+    <nav class="navbar" id="navbar"></nav>
+    <div class="controls">
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Login</h1>
+    <form action="http://localhost/sportghar/backend/login.php" method="post" onsubmit="return validateLogin()">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required />
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <p>Don't have an account? <a href="register.html">Register here</a></p>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 SportGhar.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - SportGhar</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">SportGhar</div>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <div class="controls">
+      <button id="theme-toggle">🌙</button>
+    </div>
+</header>
+
+<main class="container">
+  <h1>Your Cart</h1>
+  <div id="cart-container"></div>
+  <div style="margin-top:15px;">
+    <button class="btn" onclick="clearCart()">Clear Cart</button>
+    <button class="btn" onclick="checkout()">Checkout</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2025 SportGhar.</p>
+</footer>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - SportGhar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">SportGhar</div>
+    <nav class="navbar" id="navbar"></nav>
+    <div class="controls">
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Welcome, <span id="user-name">User</span>!</h1>
+    <p>This is your dashboard. You can view your cart, orders, and account settings.</p>
+
+    <section class="dashboard-cards">
+      <div class="card">
+        <h3>Cart</h3>
+        <p>View items in your cart.</p>
+        <a class="btn" href="cart.html">Go to Cart</a>
+      </div>
+      <div class="card">
+        <h3>Orders</h3>
+        <p>Check your previous orders.</p>
+        <a class="btn" href="#">View Orders</a>
+      </div>
+      <div class="card">
+        <h3>Account</h3>
+        <p>Update your information.</p>
+        <a class="btn" href="#">Account Settings</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 SportGhar.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

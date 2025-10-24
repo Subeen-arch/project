@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SportGhar - Home</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">SportGhar</div>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div class="controls">
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to SportGhar</h1>
+    <p>Your one-stop shop for all sports gear. Fast, simple, and reliable!</p>
+    <a class="btn" href="products.html">Shop Now</a>
+  </section>
+
+  <!-- Categories -->
+  <section class="container">
+    <h2>Categories</h2>
+    <div class="category-list">
+      <button class="category-btn" data-category="">All</button>
+      <button class="category-btn" data-category="Football">Football</button>
+      <button class="category-btn" data-category="Cricket">Cricket</button>
+      <button class="category-btn" data-category="Badminton">Badminton</button>
+      <button class="category-btn" data-category="Fitness">Fitness</button>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="container">
+    <h2>Featured Products</h2>
+    <div class="product-grid" id="product-grid">
+      <!-- JS renders products dynamically -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 SportGhar. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+  <script>
+    // Load products dynamically
+    const products = [
+      {id:1,name:"Football",category:"Football",price:2000,image:"https://via.placeholder.com/220x140?text=Football"},
+      {id:2,name:"Cricket Bat",category:"Cricket",price:4500,image:"https://via.placeholder.com/220x140?text=Cricket+Bat"},
+      {id:3,name:"Shuttlecock",category:"Badminton",price:300,image:"https://via.placeholder.com/220x140?text=Shuttlecock"},
+      {id:4,name:"Gym Gloves",category:"Fitness",price:800,image:"https://via.placeholder.com/220x140?text=Gym+Gloves"}
+    ];
+
+    function renderProducts(filter=""){
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML="";
+      products.forEach(p=>{
+        if(!filter || p.category===filter){
+          const card = document.createElement('article');
+          card.className="product-card";
+          card.dataset.category=p.category;
+          card.innerHTML=`
+            <img src="${p.image}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p class="price">₹ ${p.price}</p>
+            <div class="card-actions">
+              <button onclick="addToCart('${p.name}',${p.price})">Add to Cart</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+    }
+
+    renderProducts();
+
+    // Category filter buttons
+    document.querySelectorAll('.category-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const cat = btn.dataset.category;
+        renderProducts(cat);
+      });
+    });
+  </script>
+</body>
+</html>

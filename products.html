@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products - SportGhar</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">SportGhar</div>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div class="controls">
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <section class="container">
+    <h1>All Products</h1>
+    <div class="filter-row">
+      <label>Filter by category:</label>
+      <select id="category" onchange="filterCategoryProducts()">
+        <option value="">All</option>
+        <option value="Football">Football</option>
+        <option value="Cricket">Cricket</option>
+        <option value="Badminton">Badminton</option>
+        <option value="Fitness">Fitness</option>
+      </select>
+    </div>
+    <div class="product-grid" id="product-grid">
+      <!-- JS renders products dynamically -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 SportGhar. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+  <script>
+    const productsPage = [
+      {id:1,name:"Football",category:"Football",price:2000,image:"https://via.placeholder.com/220x140?text=Football"},
+      {id:2,name:"Cricket Bat",category:"Cricket",price:4500,image:"https://via.placeholder.com/220x140?text=Cricket+Bat"},
+      {id:3,name:"Shuttlecock",category:"Badminton",price:300,image:"https://via.placeholder.com/220x140?text=Shuttlecock"},
+      {id:4,name:"Gym Gloves",category:"Fitness",price:800,image:"https://via.placeholder.com/220x140?text=Gym+Gloves"}
+    ];
+
+    function renderProductsPage(filter=""){
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML="";
+      productsPage.forEach(p=>{
+        if(!filter || p.category===filter){
+          const card = document.createElement('article');
+          card.className="product-card";
+          card.dataset.category=p.category;
+          card.innerHTML=`
+            <img src="${p.image}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p class="price">₹ ${p.price}</p>
+            <div class="card-actions">
+              <button onclick="addToCart('${p.name}',${p.price})">Add to Cart</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+    }
+
+    renderProductsPage();
+
+    function filterCategoryProducts(){
+      const cat = document.getElementById('category').value;
+      renderProductsPage(cat);
+    }
+  </script>
+</body>
+</html>
